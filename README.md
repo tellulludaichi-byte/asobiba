@@ -58,6 +58,7 @@
 │   ├── events/              過去のイベント一覧
 │   ├── about/               理念・進行中のプロジェクト・概要
 │   ├── circles/             サークルとのつながり
+│   ├── sponsors/            協賛企業
 │   ├── contact/             お問い合わせ
 │   ├── events-data.js       イベントと活動写真のデータ
 │   ├── circles-data.js      サークルのデータ

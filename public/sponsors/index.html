@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>協賛企業 — 東大生の遊び場+α</title>
+  <meta name="description" content="東大生の遊び場+α(プラスアルファ)の活動を支えてくださっている協賛企業のご紹介。">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+</head>
+<body class="pg-sponsors">
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">東大生の遊び場<img class="brand-logo" src="../images/logo.png" alt="+α"></a>
+      <nav class="site-nav">
+        <a href="../index.html">トップ</a>
+        <a href="../events/index.html">イベント</a>
+        <a href="../about/index.html">About</a>
+        <a href="../circles/index.html">サークル</a>
+        <a href="index.html" aria-current="page">スポンサー</a>
+        <a href="../contact/index.html">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-title">
+      <div class="container">
+        <p class="kicker">SPONSOR</p>
+        <h1>協賛企業</h1>
+        <p class="lead">+α の活動を支えてくださっている企業のみなさま</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="prose">
+          <p id="sponsor-count"></p>
+        </div>
+        <div class="sponsor-list" id="sponsor-list"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="kicker">SUPPORT</p>
+        <h2>協賛をご検討の企業の方へ</h2>
+        <div class="prose">
+          <p>+α の活動にご関心をお持ちいただけましたら、お問い合わせページからお気軽にご連絡ください。</p>
+          <p><a href="../contact/index.html">お問い合わせはこちら →</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <img class="footer-logo" src="../images/logo.png" alt="+α">
+      <nav class="footer-nav">
+        <a href="../index.html">トップ</a>
+        <a href="../events/index.html">イベント</a>
+        <a href="../about/index.html">About</a>
+        <a href="../circles/index.html">サークル</a>
+        <a href="index.html">スポンサー</a>
+        <a href="../contact/index.html">お問い合わせ</a>
+      </nav>
+      <div class="footer-sns">
+        <a href="https://x.com/ut_plusalpha" target="_blank" rel="noopener">X: @ut_plusalpha</a>
+        <a href="https://www.instagram.com/ut_plusalpha/" target="_blank" rel="noopener">Instagram: @ut_plusalpha</a>
+      </div>
+      &copy; 2026 東大生の遊び場+α
+    </div>
+  </footer>
+
+  <script src="../sponsors-data.js"></script>
+  <script>
+    // 掲載の承諾・契約が確定した(approved: true)企業だけ表示する。
+    // sponsors-data.js の画像パスはトップページ基準("images/...")なので、このページでは "../" を付ける
+    const approvedSponsors = SPONSORS.filter((sponsor) => sponsor.approved);
+
+    document.getElementById("sponsor-count").textContent =
+      approvedSponsors.length > 0
+        ? "+α の活動は、以下の企業のみなさまのご協賛に支えられています。"
+        : "協賛企業は、掲載の準備が整い次第ご紹介します。";
+
+    const sponsorList = document.getElementById("sponsor-list");
+    for (const sponsor of approvedSponsors) {
+      const link = document.createElement("a");
+      link.className = "sponsor-feature";
+      link.href = sponsor.url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.style.backgroundImage = `url("../${sponsor.photo}")`;
+
+      const overlay = document.createElement("div");
+      overlay.className = "sponsor-feature-overlay";
+
+      const logo = document.createElement("img");
+      logo.className = "sponsor-feature-logo";
+      logo.src = "../" + sponsor.logo;
+      logo.alt = sponsor.name;
+
+      const name = document.createElement("p");
+      name.className = "sponsor-feature-name";
+      name.textContent = sponsor.name;
+
+      const desc = document.createElement("p");
+      desc.className = "sponsor-feature-desc";
+      desc.textContent = sponsor.description;
+
+      overlay.append(logo, name, desc);
+      link.appendChild(overlay);
+      sponsorList.appendChild(link);
+    }
+  </script>
+</body>
+</html>

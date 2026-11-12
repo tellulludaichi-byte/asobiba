@@ -12,4 +12,3 @@ const SPONSORS = [
     approved: true,
   },
 ];
-あ

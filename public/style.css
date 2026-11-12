@@ -37,6 +37,7 @@ body {
 .pg-circles { background-position: center -4400px; }
 .pg-contact { background-position: center -1200px; }
 .pg-events { background-position: center -3300px; }
+.pg-sponsors { background-position: center -5500px; }
 
 /* リンク(踏めるところ)は常に下線を付ける */
 a {
@@ -667,6 +668,7 @@ a {
 
 .footer-nav {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 28px;
   margin-bottom: 24px;
@@ -715,8 +717,11 @@ a {
     gap: 6px;
   }
 
+  /* 6項目が1行に収まらないので、2行に折り返して中央にそろえる */
   .site-nav {
-    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 18px;
   }
 
   .hero {
