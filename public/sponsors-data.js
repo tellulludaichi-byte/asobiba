@@ -7,7 +7,7 @@ const SPONSORS = [
     name: "遠藤真二(ハウスクラフト株式会社 代表取締役社長)",
     logo: "images/sponsors/sponsor-housecraft-logo.png",
     photo: "images/sponsors/sponsor-housecraft-photo.jpg",
-    description: "三重県菰野町に本社を置き、愛知・三重・岐阜で自由設計の注文住宅を手がける。地域活性のためのマルシェや子ども向けの講演会など、家づくりの枠を越えた取り組みにも力を入れている。",
+    description: "三重県菰野町に本社を置き、愛知・三重・岐阜で自由設計の注文住宅を手がける。地域活性のためのマルシェや講演会など、家づくりの枠を越えた取り組みにも力を入れている。",
     url: "https://www.house-craft.jp/",
     approved: true,
   },
