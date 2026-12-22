@@ -261,6 +261,66 @@ a {
   margin-bottom: 0;
 }
 
+/* 大きな英字を1文字ずつ跳ね上げる動き(titles.js がクラスを付ける) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.title-motion .pg-top .section .kicker:not(.is-split),
+.title-motion .page-title .kicker:not(.is-split) {
+  visibility: hidden;
+}
+
+/* 下端で切り取り、床から飛び出すように見せる。上は跳ねる分だけ余裕を持たせる */
+.title-letters {
+  display: inline-block;
+  white-space: nowrap;
+  clip-path: inset(-0.4em -0.3em 0);
+}
+
+.title-letters span {
+  --ink: #dc5fdc;
+  display: inline-block;
+  transform: translateY(115%);
+}
+
+.title-letters span:nth-child(5n + 2) { --ink: #5e61dc; }
+.title-letters span:nth-child(5n + 3) { --ink: #3fc9c4; }
+.title-letters span:nth-child(5n + 4) { --ink: #4fcf4c; }
+.title-letters span:nth-child(5n) { --ink: #e0b81f; }
+
+.is-in .title-letters span {
+  transform: none;
+  animation: title-jump 0.8s calc(0.12s + var(--i) * 0.055s) backwards;
+}
+
+@keyframes title-jump {
+  0% {
+    color: var(--ink);
+    transform: translateY(115%) rotate(14deg);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  45% {
+    color: var(--ink);
+    transform: translateY(-16%) rotate(-5deg);
+    animation-timing-function: ease-in-out;
+  }
+  72% {
+    color: var(--ink);
+    transform: translateY(4%) rotate(1.5deg);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    color: var(--text);
+    transform: none;
+  }
+}
+
 /* カードグリッド */
 .card-grid {
   display: grid;
