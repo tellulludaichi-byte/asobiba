@@ -276,16 +276,22 @@ a {
   visibility: hidden;
 }
 
-/* 下端で切り取り、床から飛び出すように見せる。上は跳ねる分だけ余裕を持たせる */
+/* 案1: 下から跳ねる。下端で切り取り、床から飛び出すように見せる。上は跳ねる分だけ余裕を持たせる */
 .title-letters {
   display: inline-block;
   white-space: nowrap;
-  clip-path: inset(-0.4em -0.3em 0);
 }
 
 .title-letters span {
   --ink: #dc5fdc;
   display: inline-block;
+}
+
+[data-title="1"] .title-letters {
+  clip-path: inset(-0.4em -0.3em 0);
+}
+
+[data-title="1"] .title-letters span {
   transform: translateY(115%);
 }
 
@@ -294,7 +300,7 @@ a {
 .title-letters span:nth-child(5n + 4) { --ink: #4fcf4c; }
 .title-letters span:nth-child(5n) { --ink: #e0b81f; }
 
-.is-in .title-letters span {
+[data-title="1"] .is-in .title-letters span {
   transform: none;
   animation: title-jump 0.8s calc(0.12s + var(--i) * 0.055s) backwards;
 }
@@ -318,6 +324,31 @@ a {
   100% {
     color: var(--text);
     transform: none;
+  }
+}
+
+/* 案2: 画面の右端から、色の残像を引きながら滑り込む */
+main {
+  overflow-x: clip; /* 画面の外で待っている文字のせいで、ページが横に動かないようにする */
+}
+
+[data-title="2"] .title-letters span {
+  transform: translateX(100vw);
+}
+
+[data-title="2"] .is-in .title-letters span {
+  transform: none;
+  animation: title-slide 0.9s calc(0.1s + var(--i) * 0.045s) cubic-bezier(0.12, 0.85, 0.2, 1) backwards;
+}
+
+@keyframes title-slide {
+  from {
+    transform: translateX(100vw) skewX(-24deg);
+    text-shadow: 0.35em 0 #dc5fdc, 0.7em 0 #3fc9c4, 1.05em 0 #e0b81f;
+  }
+  to {
+    transform: none;
+    text-shadow: 0 0 #dc5fdc, 0 0 #3fc9c4, 0 0 #e0b81f;
   }
 }
 
