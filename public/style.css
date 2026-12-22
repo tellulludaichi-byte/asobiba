@@ -240,6 +240,26 @@ a {
 }
 
 
+/* トップの各セクションと下層ページの先頭は、英字を大きく見せて日本語を添える */
+.pg-top .section .kicker,
+.page-title .kicker {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(3.2rem, 11vw, 7.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin: 0 0 14px -0.05em;
+}
+
+.pg-top .section h2 {
+  font-size: 1.25rem;
+}
+
+.pg-top .board-head h2 {
+  margin-bottom: 0;
+}
+
 /* カードグリッド */
 .card-grid {
   display: grid;
@@ -356,28 +376,36 @@ a {
   margin-top: 12px;
 }
 
+/* 傾きは rotate、高さのずれは translate で持ち、貼る動き・触れたときの動きと混ざらないようにする */
 .polaroid {
+  --tilt: -1.6deg;
+  --shift: 0px;
+  --tape: rgba(224, 201, 79, 0.55);
+  --tape-tilt: -3deg;
   position: relative;
   background: #fff;
   border: 1px solid var(--border);
   border-radius: 3px;
   padding: 12px 12px 14px;
   box-shadow: 0 4px 14px rgba(31, 36, 48, 0.08);
-  transform: rotate(-1deg);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  rotate: var(--tilt);
+  translate: 0 var(--shift);
+  transition: rotate 0.25s ease, translate 0.25s ease, box-shadow 0.25s ease;
 }
 
-.photo-grid .polaroid:nth-child(2n) {
-  transform: rotate(0.8deg);
-}
+.polaroid:nth-child(5n + 2) { --tilt: 1.4deg; }
+.polaroid:nth-child(5n + 3) { --tilt: -0.6deg; }
+.polaroid:nth-child(5n + 4) { --tilt: 2.2deg; }
+.polaroid:nth-child(5n) { --tilt: -2.1deg; }
 
-.photo-grid .polaroid:nth-child(3n) {
-  transform: rotate(-0.5deg);
-}
+.polaroid:nth-child(4n + 2) { --tape: rgba(111, 199, 111, 0.5); --tape-tilt: 2.5deg; }
+.polaroid:nth-child(4n + 3) { --tape: rgba(199, 111, 209, 0.45); }
+.polaroid:nth-child(4n) { --tape: rgba(111, 207, 196, 0.55); --tape-tilt: -2deg; }
 
 .polaroid:hover {
-  transform: rotate(0deg) translateY(-3px);
-  box-shadow: var(--shadow);
+  rotate: 0deg;
+  translate: 0 calc(var(--shift) - 6px);
+  box-shadow: 0 14px 32px rgba(31, 36, 48, 0.16);
   z-index: 1;
 }
 
@@ -386,25 +414,112 @@ a {
   content: "";
   position: absolute;
   top: -11px;
-  left: 50%;
+  left: calc(50% - 42px);
   width: 84px;
   height: 22px;
-  transform: translateX(-50%) rotate(-3deg);
-  background: rgba(224, 201, 79, 0.55);
+  rotate: var(--tape-tilt);
+  background: var(--tape);
 }
 
-.photo-grid .polaroid:nth-child(2n)::before {
-  background: rgba(111, 199, 111, 0.5);
-  transform: translateX(-50%) rotate(2.5deg);
+/* トップの横スクロールのボード。画面の端から端まで使う */
+.pg-top #activities {
+  background: var(--bg);
 }
 
-.photo-grid .polaroid:nth-child(3n)::before {
-  background: rgba(199, 111, 209, 0.45);
+.board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.photo-grid .polaroid:nth-child(4n)::before {
-  background: rgba(111, 207, 196, 0.55);
-  transform: translateX(-50%) rotate(-2deg);
+.board-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.board-buttons button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--text);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.board-buttons button:hover:not(:disabled) {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.board-buttons button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.photo-board {
+  display: flex;
+  align-items: flex-start;
+  gap: 36px;
+  overflow-x: auto;
+  /* 傾き・テープ・影が上下で切れないように余白を取る */
+  padding: 36px max(24px, calc((100vw - 960px) / 2 + 24px)) 72px;
+  scrollbar-width: thin;
+}
+
+.photo-board .polaroid {
+  flex: 0 0 auto;
+  width: min(300px, 74vw);
+}
+
+.photo-board .polaroid:nth-child(4n + 2) { width: min(240px, 62vw); --shift: 30px; }
+.photo-board .polaroid:nth-child(4n + 3) { width: min(350px, 80vw); --shift: 6px; }
+.photo-board .polaroid:nth-child(4n) { width: min(260px, 66vw); --shift: 38px; }
+
+.photo-board .polaroid img,
+.photo-board .polaroid-placeholder {
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+/* 写真をペタッと貼る動き(board.js がクラスを付ける) */
+@media (prefers-reduced-motion: no-preference) {
+  .polaroid.is-waiting {
+    opacity: 0;
+  }
+
+  .polaroid.is-pasted {
+    animation: paste 0.45s cubic-bezier(0.3, 0, 0.2, 1) var(--paste-delay, 0ms) backwards;
+  }
+
+  .polaroid.is-pasted::before {
+    animation: tape 0.2s ease-out calc(var(--paste-delay, 0ms) + 0.32s) backwards;
+  }
+}
+
+@keyframes paste {
+  from {
+    opacity: 0;
+    scale: 1.22;
+    rotate: calc(var(--tilt) * -3);
+  }
+  65% {
+    opacity: 1;
+    scale: 0.98;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes tape {
+  from {
+    opacity: 0;
+    scale: 0.2 1;
+  }
 }
 
 .polaroid img {
@@ -699,6 +814,43 @@ a {
   color: var(--text);
 }
 
+/* ページ移動をなめらかにつなぐ(未対応のブラウザでは普通に切り替わる) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 0.4s;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  }
+
+  ::view-transition-old(root) {
+    animation: page-out 0.16s ease-in both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-in 0.32s ease-out 0.08s both;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
 /* アニメーションを減らす設定のユーザーには動きを止める */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -722,18 +874,6 @@ a {
     flex-wrap: wrap;
     justify-content: center;
     gap: 2px 18px;
-  }
-
-  .hero {
-    padding: 72px 0;
-  }
-
-  .hero::before {
-    font-size: 14rem;
-  }
-
-  .hero::after {
-    font-size: 9rem;
   }
 
   .prose dl {

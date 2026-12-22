@@ -7,8 +7,10 @@
   <meta name="description" content="東大生の遊び場+α(プラスアルファ)は、いろんなサークルのメンバーが集まるコミュニティ。交流会からサッカー観戦、AI実験イベントまで、面白そうなことをなんでもやっています。">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="expect" href="#page-end" blocking="render">
+  <script src="board.js"></script>
 </head>
-<body>
+<body class="pg-top">
   <header class="site-header">
     <div class="container">
       <a class="brand" href="index.html">東大生の遊び場<img class="brand-logo" src="images/logo.png" alt="+α"></a>
@@ -42,8 +44,16 @@
     <section class="section" id="activities">
       <div class="container">
         <p class="kicker">ACTIVITY</p>
-        <h2>今までの活動</h2>
-        <div class="photo-grid" id="activity-list"></div>
+        <div class="board-head">
+          <h2>今までの活動</h2>
+          <div class="board-buttons">
+            <button type="button" id="board-prev" aria-label="前の写真へ">←</button>
+            <button type="button" id="board-next" aria-label="次の写真へ">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="photo-board" id="activity-list" tabindex="0" role="region" aria-label="今までの活動の写真(横にスクロールできます)"></div>
+      <div class="container">
         <div class="prose">
           <p><a href="events/index.html">過去のイベント一覧を見る →</a></p>
         </div>
@@ -175,34 +185,13 @@
       eventList.appendChild(card);
     }
 
-    // 今までの活動(PAST_ACTIVITIES)の描画。トップページには最新6件だけ載せ、全件は /events で見せる
+    // 今までの活動(PAST_ACTIVITIES)の描画。トップページには最新10件だけを横に並べ、全件は /events で見せる
     const activityList = document.getElementById("activity-list");
-    for (const activity of PAST_ACTIVITIES.slice(0, 6)) {
-      const figure = document.createElement("figure");
-      figure.className = "polaroid";
-
-      if (activity.src) {
-        const img = document.createElement("img");
-        img.src = activity.src;
-        img.alt = activity.alt;
-        img.loading = "lazy";
-        figure.appendChild(img);
-      } else {
-        const placeholder = document.createElement("div");
-        placeholder.className = "polaroid-placeholder";
-        placeholder.textContent = "写真準備中";
-        figure.appendChild(placeholder);
-      }
-
-      const caption = document.createElement("figcaption");
-      const date = document.createElement("span");
-      date.className = "date";
-      date.textContent = activity.date;
-      caption.append(date, activity.title);
-
-      figure.appendChild(caption);
-      activityList.appendChild(figure);
-    }
+    PAST_ACTIVITIES.slice(0, 10).forEach((activity, index) => {
+      activityList.appendChild(createPolaroid(activity, "", index < 5));
+    });
+    pasteOnScroll(activityList);
+    setupBoardButtons(activityList, document.getElementById("board-prev"), document.getElementById("board-next"));
 
     // 協賛企業(SPONSORS)の描画。写真を背景に、ロゴ・社名・紹介文を重ねたバナーとして表示する。
     // 掲載できる企業が1件もない間はセクションごと非表示にする
@@ -241,5 +230,6 @@
       document.getElementById("sponsors").hidden = false;
     }
   </script>
+  <div id="page-end"></div>
 </body>
 </html>

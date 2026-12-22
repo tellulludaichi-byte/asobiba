@@ -7,6 +7,8 @@
   <meta name="description" content="東大生の遊び場+α(プラスアルファ)がこれまでに開催してきたイベント・活動の一覧。">
   <link rel="stylesheet" href="../style.css">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="expect" href="#page-end" blocking="render">
+  <script src="../board.js"></script>
 </head>
 <body class="pg-events">
   <header class="site-header">
@@ -62,32 +64,11 @@
   <script>
     // 今までの活動(PAST_ACTIVITIES)の描画。ここでは全件を表示する
     const activityList = document.getElementById("activity-list");
-    for (const activity of PAST_ACTIVITIES) {
-      const figure = document.createElement("figure");
-      figure.className = "polaroid";
-
-      if (activity.src) {
-        const img = document.createElement("img");
-        img.src = "../" + activity.src;
-        img.alt = activity.alt;
-        img.loading = "lazy";
-        figure.appendChild(img);
-      } else {
-        const placeholder = document.createElement("div");
-        placeholder.className = "polaroid-placeholder";
-        placeholder.textContent = "写真準備中";
-        figure.appendChild(placeholder);
-      }
-
-      const caption = document.createElement("figcaption");
-      const date = document.createElement("span");
-      date.className = "date";
-      date.textContent = activity.date;
-      caption.append(date, activity.title);
-
-      figure.appendChild(caption);
-      activityList.appendChild(figure);
-    }
+    PAST_ACTIVITIES.forEach((activity, index) => {
+      activityList.appendChild(createPolaroid(activity, "../", index < 6));
+    });
+    pasteOnScroll(activityList);
   </script>
+  <div id="page-end"></div>
 </body>
 </html>
