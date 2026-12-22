@@ -4,14 +4,14 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "Intersect
   // 文字を分ける前に一瞬見えてしまわないよう、準備が済むまで隠しておく(style.css)
   document.documentElement.classList.add("title-motion");
 
-  // 試作の見比べ用: ?title=1(下から跳ねる)/ ?title=2(右から滑り込む)。選んだ案はページを移っても続く。
+  // 試作の見比べ用: ?title=1〜6(動きの中身は style.css の「案1」〜「案6」)。選んだ案はページを移っても続く。
   // 採用する案が決まったら、この切り替えと使わない方の CSS を消す
   let plan = new URLSearchParams(location.search).get("title");
   try {
     if (plan) sessionStorage.setItem("title-plan", plan);
     plan = plan || sessionStorage.getItem("title-plan");
   } catch {}
-  document.documentElement.dataset.title = plan === "1" ? "1" : "2";
+  document.documentElement.dataset.title = /^[1-6]$/.test(plan) ? plan : "2";
 
   document.addEventListener("DOMContentLoaded", () => {
     const observer = new IntersectionObserver((entries) => {

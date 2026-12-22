@@ -352,6 +352,156 @@ main {
   }
 }
 
+/* 案3: 単語ごと右から一気に飛び込み、少し行きすぎて止まる */
+[data-title="3"] .title-letters {
+  transform: translateX(100vw);
+}
+
+[data-title="3"] .is-in .title-letters {
+  transform: none;
+  animation: title-dash 0.75s 0.1s backwards;
+}
+
+@keyframes title-dash {
+  0% {
+    transform: translateX(100vw) skewX(-30deg);
+    text-shadow: 0.5em 0 #dc5fdc, 1em 0 #3fc9c4, 1.5em 0 #e0b81f;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  55% {
+    transform: translateX(-0.22em) skewX(12deg);
+    text-shadow: 0.12em 0 #dc5fdc, 0.2em 0 #3fc9c4, 0.28em 0 #e0b81f;
+    animation-timing-function: ease-in-out;
+  }
+  78% {
+    transform: translateX(0.05em) skewX(-4deg);
+    text-shadow: 0 0 #dc5fdc, 0 0 #3fc9c4, 0 0 #e0b81f;
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* 案4: 上からばらばらの順に落ちてきて、つぶれて弾む */
+[data-title="4"] .title-letters span {
+  opacity: 0; /* 待っている間、上のセクションに重なって見えないように */
+  transform-origin: 50% 90%;
+}
+
+[data-title="4"] .title-letters span:nth-child(3n + 1) { --order: 2; }
+[data-title="4"] .title-letters span:nth-child(3n + 2) { --order: 0; }
+[data-title="4"] .title-letters span:nth-child(3n) { --order: 4; }
+
+[data-title="4"] .is-in .title-letters span {
+  opacity: 1;
+  animation: title-drop 0.9s calc(0.1s + var(--order) * 0.07s + var(--i) * 0.02s) backwards;
+}
+
+@keyframes title-drop {
+  0% {
+    transform: translateY(-100vh);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  42% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(0) scale(1.18, 0.68);
+    animation-timing-function: ease-out;
+  }
+  68% {
+    transform: translateY(-24%) scale(0.96, 1.05);
+    animation-timing-function: ease-in;
+  }
+  84% {
+    transform: translateY(0) scale(1.05, 0.93);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* 案5: 色の帯が右から走り、通ったあとに文字が残る */
+[data-title="5"] .title-letters {
+  position: relative;
+}
+
+[data-title="5"] .title-letters span {
+  opacity: 0;
+}
+
+[data-title="5"] .title-letters::after {
+  content: "";
+  position: absolute;
+  inset: 0 -0.05em;
+  background: linear-gradient(90deg, #dc5fdc 33.3%, #3fc9c4 33.3% 66.6%, #e0b81f 66.6%);
+  clip-path: inset(0 0 0 100%);
+}
+
+[data-title="5"] .is-in .title-letters span {
+  opacity: 1;
+  animation: title-appear 0.55s step-end backwards;
+}
+
+[data-title="5"] .is-in .title-letters::after {
+  animation: title-band 0.9s 0.1s backwards;
+  clip-path: inset(0 100% 0 0);
+}
+
+@keyframes title-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes title-band {
+  0% {
+    clip-path: inset(0 0 0 100%);
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  45%,
+  55% {
+    clip-path: inset(0);
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  100% {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* 案6: 大きな文字が手前から1つずつ、ドンと着地する */
+[data-title="6"] .title-letters span {
+  opacity: 0;
+}
+
+[data-title="6"] .is-in .title-letters span {
+  opacity: 1;
+  animation: title-stamp 0.5s calc(0.1s + var(--i) * 0.085s) backwards;
+}
+
+@keyframes title-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(4.5) rotate(-10deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(0.9);
+    text-shadow: 0.09em 0.09em var(--ink);
+    animation-timing-function: ease-out;
+  }
+  75% {
+    transform: scale(1.05);
+    text-shadow: 0.05em 0.05em var(--ink);
+  }
+  100% {
+    transform: none;
+    text-shadow: 0 0 var(--ink);
+  }
+}
+
 /* カードグリッド */
 .card-grid {
   display: grid;
