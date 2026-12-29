@@ -1031,6 +1031,15 @@ body:not(.pg-top) .section + .section {
     height: 22px;
   }
 
+  /* ヘッダー全体に view-transition-name があると、中のメニューのすりガラスが効かないので、ロゴだけに付ける */
+  .site-header {
+    view-transition-name: none;
+  }
+
+  .brand {
+    view-transition-name: site-header;
+  }
+
   /* menu.js が動かないときは、折り返して全部見せる */
   .site-header .container {
     flex-wrap: wrap;
@@ -1057,6 +1066,7 @@ body:not(.pg-top) .section + .section {
     background: none;
     color: inherit;
     cursor: pointer;
+    touch-action: manipulation;
   }
 
   .menu-button span {
@@ -1075,36 +1085,29 @@ body:not(.pg-top) .section + .section {
   .menu-open .menu-button span:first-child { translate: 0; rotate: 45deg; }
   .menu-open .menu-button span:last-child { translate: 0; rotate: -45deg; }
 
-  /* 右側から出るパネル。後ろのページは、薄く暗くして透かす */
+  /* 画面の右半分に出る、すりガラスのパネル。後ろのページは動かせるまま */
   .has-menu .site-nav {
     position: absolute;
-    z-index: 1;
     top: 100%;
     right: 0;
-    width: min(280px, 74vw);
+    width: max(50vw, 170px);
     height: calc(100dvh - var(--header));
     flex-flow: column;
     gap: 4px;
-    padding: 28px 28px 72px;
+    padding: 24px 12px 72px 24px;
     overflow-y: auto;
-    overscroll-behavior: contain;
-    background: url("images/dots-left.svg") 0 100% / 170px no-repeat, var(--bg);
+    background: rgba(255, 255, 255, 0.95);
     visibility: hidden;
     clip-path: inset(0 0 0 100%);
     transition: clip-path 0.28s cubic-bezier(0.3, 0, 0.1, 1), visibility 0.28s;
   }
 
-  .has-menu .site-header::after {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    height: calc(100dvh - var(--header));
-    background: rgba(47, 47, 47, 0.45);
-    visibility: hidden;
-    opacity: 0;
-    transition: opacity 0.28s ease, visibility 0.28s;
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .has-menu .site-nav {
+      background: rgba(255, 255, 255, 0.72);
+      -webkit-backdrop-filter: blur(14px) saturate(1.4);
+      backdrop-filter: blur(14px) saturate(1.4);
+    }
   }
 
   .has-menu.menu-open .site-nav {
@@ -1112,22 +1115,12 @@ body:not(.pg-top) .section + .section {
     clip-path: inset(0);
   }
 
-  .has-menu.menu-open .site-header::after {
-    visibility: visible;
-    opacity: 1;
-  }
-
   .has-menu .site-nav a {
     align-self: flex-start;
-    padding: 8px 0;
-    font-size: 1.4rem;
+    padding: 9px 0;
+    font-size: 1.25rem;
     font-weight: 900;
     line-height: 1.5;
-  }
-
-  /* 開いている間は後ろを動かさない。body にも掛けると、スクロール中にヘッダーごと画面の外へ飛ぶので html だけに掛ける */
-  .menu-open {
-    overflow: hidden;
   }
 
   .hero {
