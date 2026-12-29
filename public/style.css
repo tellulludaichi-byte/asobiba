@@ -1086,6 +1086,7 @@ body:not(.pg-top) .section + .section {
     gap: 6px;
     padding: 24px var(--gutter) 72px;
     overflow-y: auto;
+    overscroll-behavior: contain;
     background: url("images/dots-right.svg") 100% 0 / 62vw no-repeat, url("images/dots-left.svg") 0 100% / 56vw no-repeat, var(--bg);
     visibility: hidden;
     opacity: 0;
@@ -1105,8 +1106,8 @@ body:not(.pg-top) .section + .section {
     line-height: 1.5;
   }
 
-  .menu-open,
-  .menu-open body {
+  /* 開いている間は後ろを動かさない。body にも掛けると、スクロール中にヘッダーごと画面の外へ飛ぶので html だけに掛ける */
+  .menu-open {
     overflow: hidden;
   }
 
