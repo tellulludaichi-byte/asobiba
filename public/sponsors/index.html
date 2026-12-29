@@ -5,15 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>協賛企業 — 東大生の遊び場+α</title>
   <meta name="description" content="東大生の遊び場+α(プラスアルファ)の活動を支えてくださっている協賛企業のご紹介。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
   <link rel="stylesheet" href="../style.css">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
   <script src="../titles.js"></script>
+  <script src="../menu.js"></script>
 </head>
 <body class="pg-sponsors">
   <header class="site-header">
     <div class="container">
-      <a class="brand" href="../index.html">東大生の遊び場<img class="brand-logo" src="../images/logo.png" alt="+α"></a>
-      <nav class="site-nav">
+      <a class="brand" href="../index.html">東大生の遊び場<img class="brand-logo" src="../images/logo-mark.png" alt="+α"></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く"><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav">
         <a href="../index.html">トップ</a>
         <a href="../events/index.html">イベント</a>
         <a href="../about/index.html">About</a>
@@ -47,7 +52,7 @@
         <h2>協賛をご検討の企業の方へ</h2>
         <div class="prose">
           <p>+α の活動にご関心をお持ちいただけましたら、お問い合わせページからお気軽にご連絡ください。</p>
-          <p><a href="../contact/index.html">お問い合わせはこちら →</a></p>
+          <p><a class="button" href="../contact/index.html">お問い合わせはこちら</a></p>
         </div>
       </div>
     </section>
@@ -55,7 +60,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <img class="footer-logo" src="../images/logo.png" alt="+α">
+      <img class="footer-logo" src="../images/logo-mark.png" alt="+α">
       <nav class="footer-nav">
         <a href="../index.html">トップ</a>
         <a href="../events/index.html">イベント</a>

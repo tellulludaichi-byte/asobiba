@@ -5,17 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>東大生の遊び場+α</title>
   <meta name="description" content="東大生の遊び場+α(プラスアルファ)は、いろんなサークルのメンバーが集まるコミュニティ。交流会からサッカー観戦、AI実験イベントまで、面白そうなことをなんでもやっています。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="expect" href="#page-end" blocking="render">
   <script src="board.js"></script>
   <script src="titles.js"></script>
+  <script src="menu.js"></script>
 </head>
 <body class="pg-top">
   <header class="site-header">
     <div class="container">
-      <a class="brand" href="index.html">東大生の遊び場<img class="brand-logo" src="images/logo.png" alt="+α"></a>
-      <nav class="site-nav">
+      <a class="brand" href="index.html">東大生の遊び場<img class="brand-logo" src="images/logo-mark.png" alt="+α"></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く"><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav">
         <a href="index.html" aria-current="page">トップ</a>
         <a href="events/index.html">イベント</a>
         <a href="about/index.html">About</a>
@@ -27,9 +32,15 @@
 
   <main>
     <section class="hero">
-      <img class="hero-bg" src="images/event-0607-second.jpg" alt="交流会に集まったメンバーの集合写真">
-      <div class="hero-content">
-        <h1>サークルの垣根を越えた、<br>東大生の遊び場。</h1>
+      <div class="hero-text">
+        <h1><span>サークルの</span><span>垣根を越えた、</span><span>東大生の</span><span>遊び場。</span></h1>
+        <p>交流会からサッカー観戦、AI実験イベントまで、面白そうなことをなんでもやっています。</p>
+        <a class="button" href="contact/index.html">参加したい方へ</a>
+      </div>
+      <div class="hero-photos">
+        <img class="hero-main" src="images/event-0607-second.jpg" alt="交流会に集まったメンバーの集合写真">
+        <img class="hero-sub hero-sub-a" src="images/event-1103-artbar-2.jpg" alt="描いた絵を顔の前に掲げる1日アートバー #2 の参加者">
+        <img class="hero-sub hero-sub-b" src="images/event-1031-halloween.jpg" alt="仮装して集まったハロウィンパーティーの集合写真">
       </div>
     </section>
 
@@ -56,29 +67,29 @@
       <div class="photo-board" id="activity-list" tabindex="0" role="region" aria-label="今までの活動の写真(横にスクロールできます)"></div>
       <div class="container">
         <div class="prose">
-          <p><a href="events/index.html">過去のイベント一覧を見る →</a></p>
+          <p><a class="button" href="events/index.html">過去のイベント一覧を見る</a></p>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="about">
       <div class="container">
         <p class="kicker">ABOUT</p>
         <h2>+α とは</h2>
         <div class="prose">
           <p>+α には、いろんなサークルのメンバーが集まっています。ひとつのサークルだけでは実現が難しい企画も、それぞれが自分のサークルを巻き込めば実現できる。そんな「横のつながり」から面白いことを生み出していくコミュニティです。</p>
-          <p><a href="about/index.html">詳しく見る →</a></p>
+          <p><a class="button" href="about/index.html">詳しく見る</a></p>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="join">
       <div class="container">
         <p class="kicker">JOIN</p>
         <h2>参加したい方へ</h2>
         <div class="prose">
           <p>+α への参加に興味のあるサークル・個人の方は、お気軽にお問い合わせください。</p>
-          <p><a href="contact/index.html">お問い合わせはこちら →</a></p>
+          <p><a class="button" href="contact/index.html">お問い合わせはこちら</a></p>
         </div>
       </div>
     </section>
@@ -94,7 +105,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <img class="footer-logo" src="images/logo.png" alt="+α">
+      <img class="footer-logo" src="images/logo-mark.png" alt="+α">
       <nav class="footer-nav">
         <a href="index.html">トップ</a>
         <a href="events/index.html">イベント</a>
