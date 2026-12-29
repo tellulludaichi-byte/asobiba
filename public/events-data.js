@@ -1,10 +1,10 @@
 // イベント・活動データ
 //
 // ■ 今後のイベントを追加する
-//   UPCOMING_EVENTS に1ブロック追加すればトップの「イベント情報」に載ります。
+//   UPCOMING_EVENTS に1ブロック追加すればトップの「お知らせ」に載ります。
 //   until(掲載期限、"YYYY-MM-DD")を付けておくと、その日を過ぎたら自動でトップから消えます(日本時間で判定)。
 //   消えたあとは、ブロックを削除して、写真があれば PAST_ACTIVITIES に追加してください(自動では移りません)。
-//   イベントが1件もないときは「現在告知中のイベントはありません」と自動で表示されます。
+//   イベントもお知らせ(news-data.js)も1件もないときは「現在告知中のイベントはありません」と自動で表示されます。
 //
 // ■ 今までの活動(過去のイベント)を追加する
 //   PAST_ACTIVITIES の先頭に1行追加すれば載ります(新しい順)。
@@ -66,7 +66,7 @@ const UPCOMING_EVENTS = [
 
 const PAST_ACTIVITIES = [
   { date: "11/29", title: "革命みそ汁を作る会", src: "images/event-1129-miso-soup.jpg", alt: "革命みそ汁を作る会の集合写真" },
-  { date: "11/14", title: "異種卓球会", src: "images/event-1114-ishu-takkyu.jpg", alt: "桶やタンバリンなどラケット代わりの道具を持って集まった異種卓球会の集合写真" },
+  { date: "11/14", title: "異種卓球会" },
   { date: "11/3", title: "1日アートバー #2", src: "images/event-1103-artbar-2.jpg", alt: "描いた絵を顔の前に掲げる1日アートバー #2 の参加者" },
   { date: "10/31", title: "ハロウィンパーティー", src: "images/event-1031-halloween.jpg", alt: "仮装して集まったハロウィンパーティーの集合写真" },
   { date: "10/4", title: "マダミス会", src: "images/event-1004-madamis.jpg", alt: "マダミス会に集まったメンバーの集合写真" },

@@ -276,24 +276,16 @@ a {
   visibility: hidden;
 }
 
-/* 案1: 下から跳ねる。下端で切り取り、床から飛び出すように見せる。上は跳ねる分だけ余裕を持たせる */
+/* 下から跳ねる。下端で切り取り、床から飛び出すように見せる。上は跳ねる分だけ余裕を持たせる */
 .title-letters {
-  position: relative;
   display: inline-block;
   white-space: nowrap;
-  font-kerning: none; /* 1文字ずつ分けた文字と、重ねた文字(::before など)の位置をそろえる */
+  clip-path: inset(-0.4em -0.3em 0);
 }
 
 .title-letters span {
   --ink: #dc5fdc;
   display: inline-block;
-}
-
-[data-title="1"] .title-letters {
-  clip-path: inset(-0.4em -0.3em 0);
-}
-
-[data-title="1"] .title-letters span {
   transform: translateY(115%);
 }
 
@@ -302,7 +294,7 @@ a {
 .title-letters span:nth-child(5n + 4) { --ink: #4fcf4c; }
 .title-letters span:nth-child(5n) { --ink: #e0b81f; }
 
-[data-title="1"] .is-in .title-letters span {
+.is-in .title-letters span {
   transform: none;
   animation: title-jump 0.8s calc(0.12s + var(--i) * 0.055s) backwards;
 }
@@ -322,535 +314,6 @@ a {
     color: var(--ink);
     transform: translateY(4%) rotate(1.5deg);
     animation-timing-function: ease-in-out;
-  }
-  100% {
-    color: var(--text);
-    transform: none;
-  }
-}
-
-/* 案2: 画面の右端から、色の残像を引きながら滑り込む */
-main {
-  overflow-x: clip; /* 画面の外で待っている文字のせいで、ページが横に動かないようにする */
-}
-
-[data-title="2"] .title-letters span {
-  transform: translateX(100vw);
-}
-
-[data-title="2"] .is-in .title-letters span {
-  transform: none;
-  animation: title-slide 0.9s calc(0.1s + var(--i) * 0.045s) cubic-bezier(0.12, 0.85, 0.2, 1) backwards;
-}
-
-@keyframes title-slide {
-  from {
-    transform: translateX(100vw) skewX(-24deg);
-    text-shadow: 0.35em 0 #dc5fdc, 0.7em 0 #3fc9c4, 1.05em 0 #e0b81f;
-  }
-  to {
-    transform: none;
-    text-shadow: 0 0 #dc5fdc, 0 0 #3fc9c4, 0 0 #e0b81f;
-  }
-}
-
-/* 案3: 単語ごと右から一気に飛び込み、少し行きすぎて止まる */
-[data-title="3"] .title-letters {
-  transform: translateX(100vw);
-}
-
-[data-title="3"] .is-in .title-letters {
-  transform: none;
-  animation: title-dash 0.75s 0.1s backwards;
-}
-
-@keyframes title-dash {
-  0% {
-    transform: translateX(100vw) skewX(-30deg);
-    text-shadow: 0.5em 0 #dc5fdc, 1em 0 #3fc9c4, 1.5em 0 #e0b81f;
-    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
-  }
-  55% {
-    transform: translateX(-0.22em) skewX(12deg);
-    text-shadow: 0.12em 0 #dc5fdc, 0.2em 0 #3fc9c4, 0.28em 0 #e0b81f;
-    animation-timing-function: ease-in-out;
-  }
-  78% {
-    transform: translateX(0.05em) skewX(-4deg);
-    text-shadow: 0 0 #dc5fdc, 0 0 #3fc9c4, 0 0 #e0b81f;
-    animation-timing-function: ease-in-out;
-  }
-  100% {
-    transform: none;
-  }
-}
-
-/* 案4: 上からばらばらの順に落ちてきて、つぶれて弾む */
-[data-title="4"] .title-letters span {
-  opacity: 0; /* 待っている間、上のセクションに重なって見えないように */
-  transform-origin: 50% 90%;
-}
-
-[data-title="4"] .title-letters span:nth-child(3n + 1) { --order: 2; }
-[data-title="4"] .title-letters span:nth-child(3n + 2) { --order: 0; }
-[data-title="4"] .title-letters span:nth-child(3n) { --order: 4; }
-
-[data-title="4"] .is-in .title-letters span {
-  opacity: 1;
-  animation: title-drop 0.9s calc(0.1s + var(--order) * 0.07s + var(--i) * 0.02s) backwards;
-}
-
-@keyframes title-drop {
-  0% {
-    transform: translateY(-100vh);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
-  }
-  42% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(0) scale(1.18, 0.68);
-    animation-timing-function: ease-out;
-  }
-  68% {
-    transform: translateY(-24%) scale(0.96, 1.05);
-    animation-timing-function: ease-in;
-  }
-  84% {
-    transform: translateY(0) scale(1.05, 0.93);
-  }
-  100% {
-    transform: none;
-  }
-}
-
-/* 案5: 色の帯が右から走り、通ったあとに文字が残る */
-[data-title="5"] .title-letters span {
-  opacity: 0;
-}
-
-[data-title="5"] .title-letters::after {
-  content: "";
-  position: absolute;
-  inset: 0 -0.05em;
-  background: linear-gradient(90deg, #dc5fdc 33.3%, #3fc9c4 33.3% 66.6%, #e0b81f 66.6%);
-  clip-path: inset(0 0 0 100%);
-}
-
-[data-title="5"] .is-in .title-letters span {
-  opacity: 1;
-  animation: title-appear 0.55s step-end backwards;
-}
-
-[data-title="5"] .is-in .title-letters::after {
-  animation: title-band 0.9s 0.1s backwards;
-  clip-path: inset(0 100% 0 0);
-}
-
-@keyframes title-appear {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes title-band {
-  0% {
-    clip-path: inset(0 0 0 100%);
-    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
-  }
-  45%,
-  55% {
-    clip-path: inset(0);
-    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
-  }
-  100% {
-    clip-path: inset(0 100% 0 0);
-  }
-}
-
-/* 案6: 大きな文字が手前から1つずつ、ドンと着地する */
-[data-title="6"] .title-letters span {
-  opacity: 0;
-}
-
-[data-title="6"] .is-in .title-letters span {
-  opacity: 1;
-  animation: title-stamp 0.5s calc(0.1s + var(--i) * 0.085s) backwards;
-}
-
-@keyframes title-stamp {
-  0% {
-    opacity: 0;
-    transform: scale(4.5) rotate(-10deg);
-    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(0.9);
-    text-shadow: 0.09em 0.09em var(--ink);
-    animation-timing-function: ease-out;
-  }
-  75% {
-    transform: scale(1.05);
-    text-shadow: 0.05em 0.05em var(--ink);
-  }
-  100% {
-    transform: none;
-    text-shadow: 0 0 var(--ink);
-  }
-}
-
-/* 案7: 上下に切れた文字が左右から来て、ぴたっと合わさる */
-[data-title="7"] .title-letters span {
-  opacity: 0;
-}
-
-[data-title="7"] .title-letters::before,
-[data-title="7"] .title-letters::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  clip-path: inset(-0.2em -0.2em 49.5%);
-  transform: translateX(100vw);
-}
-
-[data-title="7"] .title-letters::after {
-  clip-path: inset(50% -0.2em -0.2em);
-  transform: translateX(-100vw);
-}
-
-[data-title="7"] .is-in .title-letters::before,
-[data-title="7"] .is-in .title-letters::after {
-  transform: none;
-  animation: title-slice 0.95s 0.1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-}
-
-[data-title="7"] .title-letters::before { --from: 100vw; --ink: #dc5fdc; }
-[data-title="7"] .title-letters::after { --from: -100vw; --ink: #3fc9c4; }
-
-@keyframes title-slice {
-  from {
-    color: var(--ink);
-    transform: translateX(var(--from));
-  }
-  60% {
-    color: var(--ink);
-  }
-}
-
-/* 案8: 上下に散らばった色の分身が、1つに集まる */
-[data-title="8"] .title-letters {
-  opacity: 0;
-}
-
-[data-title="8"] .is-in .title-letters {
-  opacity: 1;
-  animation: title-echo 0.9s 0.1s cubic-bezier(0.7, 0, 0.15, 1) backwards;
-}
-
-@keyframes title-echo {
-  from {
-    opacity: 0;
-    text-shadow: 0 -0.8em #dc5fdc, 0 0.8em #3fc9c4, 0 -1.6em #e0b81f, 0 1.6em #5e61dc;
-  }
-  25% {
-    opacity: 1;
-    text-shadow: 0 -0.8em #dc5fdc, 0 0.8em #3fc9c4, 0 -1.6em #e0b81f, 0 1.6em #5e61dc;
-  }
-  to {
-    text-shadow: 0 0 #dc5fdc, 0 0 #3fc9c4, 0 0 #e0b81f, 0 0 #5e61dc;
-  }
-}
-
-/* 案9: 真ん中に固まった小さな文字が、残像を引いて外へ広がる */
-[data-title="9"] .title-letters span {
-  opacity: 0;
-}
-
-[data-title="9"] .is-in .title-letters span {
-  opacity: 1;
-  animation: title-zoom 0.85s calc(0.1s + max(var(--center), -1 * var(--center)) * 0.03s) cubic-bezier(0.2, 1.25, 0.35, 1) backwards;
-}
-
-@keyframes title-zoom {
-  from {
-    opacity: 0;
-    transform: translateX(calc(var(--center) * -0.62em)) scale(0.15);
-    text-shadow: calc(var(--side) * -0.4em) 0 #dc5fdc, calc(var(--side) * -0.8em) 0 #3fc9c4;
-  }
-  20% {
-    opacity: 1;
-  }
-  to {
-    transform: none;
-    text-shadow: 0 0 #dc5fdc, 0 0 #3fc9c4;
-  }
-}
-
-/* 案10: スロットのように文字が回り、左から順に止まる */
-[data-title="10"] .title-letters {
-  clip-path: inset(0 -0.1em);
-}
-
-[data-title="10"] .title-letters span {
-  transform: translateY(5.5em);
-}
-
-[data-title="10"] .is-in .title-letters span {
-  transform: none;
-  animation: title-slot calc(0.65s + var(--i) * 0.09s) 0.1s cubic-bezier(0.2, 0.75, 0.25, 1.04) backwards;
-}
-
-@keyframes title-slot {
-  from {
-    transform: translateY(5.5em);
-    text-shadow: 0 -1.1em #dc5fdc, 0 -2.2em #5e61dc, 0 -3.3em #3fc9c4, 0 -4.4em #e0b81f;
-  }
-  to {
-    transform: none;
-    text-shadow: 0 -1.1em #dc5fdc, 0 -2.2em #5e61dc, 0 -3.3em #3fc9c4, 0 -4.4em #e0b81f;
-  }
-}
-
-/* 案11: 左右から半分ずつ走ってきて、真ん中でぶつかる */
-[data-title="11"] .title-letters span {
-  transform: translateX(calc(var(--side) * 100vw));
-}
-
-[data-title="11"] .is-in .title-letters span {
-  transform: none;
-  animation: title-crash 0.9s 0.1s backwards;
-}
-
-@keyframes title-crash {
-  0% {
-    transform: translateX(calc(var(--side) * 100vw)) skewX(calc(var(--side) * -22deg));
-    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.7);
-  }
-  45% {
-    transform: translateX(calc(var(--center) * -0.09em)) scaleX(0.82);
-    animation-timing-function: ease-out;
-  }
-  66% {
-    transform: translateX(calc(var(--center) * 0.11em)) rotate(calc(var(--center) * 2deg));
-    animation-timing-function: ease-in-out;
-  }
-  100% {
-    transform: none;
-  }
-}
-
-/* 案12: 線だけの文字に、下から色が満ちて黒になる */
-[data-title="12"] .title-letters span {
-  opacity: 0;
-}
-
-[data-title="12"] .title-letters::before,
-[data-title="12"] .title-letters::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-}
-
-[data-title="12"] .title-letters::before {
-  color: transparent;
-  -webkit-text-stroke: 2px var(--text);
-}
-
-[data-title="12"] .is-in .title-letters::before {
-  animation: title-outline 1.3s 0.1s both;
-}
-
-[data-title="12"] .is-in .title-letters::after {
-  opacity: 1;
-  animation: title-fill 1.2s 0.2s backwards;
-}
-
-@keyframes title-outline {
-  0% {
-    opacity: 1;
-    clip-path: inset(-0.1em 100% -0.1em -0.1em);
-    animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
-  }
-  40% {
-    clip-path: inset(-0.1em);
-  }
-  99% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    clip-path: inset(-0.1em);
-  }
-}
-
-@keyframes title-fill {
-  0%,
-  30% {
-    color: #3fc9c4;
-    clip-path: polygon(-5% 110%, 105% 110%, 105% 110%, -5% 110%);
-    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
-  }
-  55% {
-    color: #dc5fdc;
-    clip-path: polygon(-5% 45%, 105% 70%, 105% 110%, -5% 110%);
-  }
-  85% {
-    color: var(--text);
-    clip-path: polygon(-5% -10%, 105% -10%, 105% 110%, -5% 110%);
-  }
-  100% {
-    color: var(--text);
-    clip-path: polygon(-5% -10%, 105% -10%, 105% 110%, -5% 110%);
-  }
-}
-
-/* 案13: 空港の案内板のように、1文字ずつパタッとめくれる */
-[data-title="13"] .title-letters span {
-  opacity: 0;
-  transform-origin: 50% 0;
-}
-
-[data-title="13"] .is-in .title-letters span {
-  opacity: 1;
-  animation: title-flip 0.6s calc(0.1s + var(--i) * 0.07s) backwards;
-}
-
-@keyframes title-flip {
-  0% {
-    opacity: 0;
-    color: var(--ink);
-    transform: perspective(4em) rotateX(-100deg);
-    animation-timing-function: cubic-bezier(0.4, 0, 0.7, 1);
-  }
-  10% {
-    opacity: 1;
-  }
-  50% {
-    color: var(--ink);
-    transform: perspective(4em) rotateX(28deg);
-    animation-timing-function: ease-in-out;
-  }
-  75% {
-    transform: perspective(4em) rotateX(-12deg);
-    animation-timing-function: ease-in-out;
-  }
-  100% {
-    transform: perspective(4em) rotateX(0deg);
-  }
-}
-
-/* 案14: ピンク、水色、黒の順に、文字を斜めに塗り重ねる */
-[data-title="14"] .title-letters {
-  --hidden: polygon(-20% -10%, -10% -10%, -20% 110%, -30% 110%);
-  --shown: polygon(-20% -10%, 125% -10%, 115% 110%, -30% 110%);
-  isolation: isolate;
-}
-
-[data-title="14"] .title-letters::before,
-[data-title="14"] .title-letters::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  clip-path: var(--hidden);
-}
-
-[data-title="14"] .title-letters::before { color: #dc5fdc; }
-[data-title="14"] .title-letters::after { color: #3fc9c4; }
-
-[data-title="14"] .title-letters span {
-  position: relative;
-  z-index: 1;
-  clip-path: inset(0 100% 0 0);
-}
-
-[data-title="14"] .is-in .title-letters::before {
-  animation: title-paint 0.6s 0.1s cubic-bezier(0.6, 0, 0.2, 1) backwards;
-}
-
-[data-title="14"] .is-in .title-letters::after {
-  animation: title-paint 0.75s 0.25s cubic-bezier(0.6, 0, 0.2, 1) backwards;
-}
-
-[data-title="14"] .is-in .title-letters span {
-  clip-path: none;
-  animation: title-ink 0.22s calc(0.55s + var(--i) * 0.045s) linear backwards;
-}
-
-@keyframes title-paint {
-  from {
-    clip-path: var(--hidden);
-  }
-  70%,
-  to {
-    clip-path: var(--shown);
-  }
-}
-
-@keyframes title-ink {
-  from {
-    clip-path: polygon(-30% 0, -10% 0, -30% 100%, -50% 100%);
-  }
-  to {
-    clip-path: polygon(-30% 0, 130% 0, 110% 100%, -50% 100%);
-  }
-}
-
-/* 案15: 背景と同じ色の水玉がぽんぽんはじけ、中から文字が出てくる */
-[data-title="15"] .title-letters span {
-  position: relative;
-  color: transparent;
-}
-
-[data-title="15"] .title-letters span::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1.15em;
-  height: 1.15em;
-  margin: -0.575em;
-  border-radius: 50%;
-  background: var(--ink);
-  scale: 0;
-}
-
-[data-title="15"] .is-in .title-letters span {
-  color: var(--text);
-  animation: title-pop-letter 0.75s calc(0.1s + var(--i) * 0.07s) backwards;
-}
-
-[data-title="15"] .is-in .title-letters span::before {
-  animation: title-pop-dot 0.75s calc(0.1s + var(--i) * 0.07s) backwards;
-}
-
-@keyframes title-pop-dot {
-  0% {
-    scale: 0;
-    opacity: 1;
-    animation-timing-function: cubic-bezier(0.2, 1.6, 0.4, 1);
-  }
-  45% {
-    scale: 1;
-    opacity: 1;
-    animation-timing-function: ease-out;
-  }
-  100% {
-    scale: 1.7;
-    opacity: 0;
-  }
-}
-
-@keyframes title-pop-letter {
-  0%,
-  40% {
-    color: transparent;
-    transform: scale(0.4);
-    animation-timing-function: cubic-bezier(0.2, 1.8, 0.4, 1);
-  }
-  41% {
-    color: var(--text);
   }
   100% {
     color: var(--text);
@@ -901,7 +364,45 @@ main {
   font-size: 0.95rem;
 }
 
-/* イベント情報 */
+/* お知らせ(メディア掲載・プレスリリースなど)の一覧 */
+.news-list {
+  list-style: none;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.news-list:empty {
+  display: none;
+}
+
+#event-list:not(:empty) + .news-list {
+  margin-top: 24px;
+}
+
+.news-list li {
+  display: grid;
+  grid-template-columns: max-content 6.5em 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 18px 28px;
+}
+
+.news-list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.news-list time {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.news-list .tag {
+  justify-self: start;
+  margin-bottom: 0;
+}
+
+/* 告知中のイベント */
 .event-card {
   background: var(--bg);
   border: 1px solid var(--border);
@@ -1077,6 +578,11 @@ main {
 .photo-board .polaroid-placeholder {
   height: auto;
   aspect-ratio: 4 / 3;
+}
+
+/* 貼る前に大きく見せた写真が画面からはみ出しても、ページが横に動かないようにする */
+main {
+  overflow-x: clip;
 }
 
 /* 写真をペタッと貼る動き(board.js がクラスを付ける) */
@@ -1468,6 +974,17 @@ main {
     flex-wrap: wrap;
     justify-content: center;
     gap: 2px 18px;
+  }
+
+  /* 日付とラベルを1行目、見出しを2行目に置く */
+  .news-list li {
+    grid-template-columns: max-content 1fr;
+    gap: 6px 12px;
+    padding: 16px 20px;
+  }
+
+  .news-title {
+    grid-column: 1 / -1;
   }
 
   .prose dl {

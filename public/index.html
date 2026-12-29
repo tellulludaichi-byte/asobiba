@@ -34,11 +34,12 @@
       </div>
     </section>
 
-    <section class="section" id="events">
+    <section class="section" id="news">
       <div class="container">
-        <p class="kicker">EVENT</p>
-        <h2>イベント情報</h2>
+        <p class="kicker">NEWS</p>
+        <h2>お知らせ</h2>
         <div id="event-list"></div>
+        <ul class="news-list" id="news-list"></ul>
       </div>
     </section>
 
@@ -113,12 +114,13 @@
 
   <script src="expire.js"></script>
   <script src="events-data.js"></script>
+  <script src="news-data.js"></script>
   <script src="sponsors-data.js"></script>
   <script>
-    // イベント情報(UPCOMING_EVENTS)の描画。until の日を過ぎたものは載せない
+    // お知らせ欄の上段: 告知中のイベント(UPCOMING_EVENTS)の描画。until の日を過ぎたものは載せない
     const upcomingEvents = UPCOMING_EVENTS.filter((event) => !isExpired(event.until));
     const eventList = document.getElementById("event-list");
-    if (upcomingEvents.length === 0) {
+    if (upcomingEvents.length === 0 && NEWS.length === 0) {
       const empty = document.createElement("p");
       empty.textContent = "現在告知中のイベントはありません。次の企画をお楽しみに!";
       eventList.appendChild(empty);
@@ -184,6 +186,34 @@
       body.appendChild(prose);
       card.appendChild(body);
       eventList.appendChild(card);
+    }
+
+    // お知らせ欄の下段: メディア掲載・プレスリリースなど(NEWS)の描画。新しい順に最新5件だけ載せる
+    const newsList = document.getElementById("news-list");
+    const latestNews = [...NEWS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+    for (const news of latestNews) {
+      const item = document.createElement("li");
+
+      const date = document.createElement("time");
+      date.dateTime = news.date;
+      date.textContent = news.date.replaceAll("-", ".");
+
+      const label = document.createElement("span");
+      label.className = "tag";
+      label.textContent = news.label;
+
+      // url がなければリンクにせず、見出しだけを載せる
+      const title = document.createElement(news.url ? "a" : "span");
+      title.className = "news-title";
+      title.textContent = news.title;
+      if (news.url) {
+        title.href = news.url;
+        title.target = "_blank";
+        title.rel = "noopener";
+      }
+
+      item.append(date, label, title);
+      newsList.appendChild(item);
     }
 
     // 今までの活動(PAST_ACTIVITIES)の描画。トップページには最新10件だけを横に並べ、全件は /events で見せる
