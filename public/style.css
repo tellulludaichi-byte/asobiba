@@ -321,6 +321,20 @@ a {
   margin-bottom: 0;
 }
 
+/* 見出しの下に並べる媒体名 */
+.news-media {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin-top: 10px;
+  font-size: 0.88rem;
+}
+
+.news-media-label {
+  flex: 0 0 7.5em;
+  color: var(--text-muted);
+}
+
 /* 告知中のイベント */
 .event-card {
   background: var(--bg);
@@ -781,8 +795,12 @@ a {
     padding: 16px 20px;
   }
 
-  .news-title {
+  .news-body {
     grid-column: 1 / -1;
+  }
+
+  .news-media-label {
+    flex-basis: 100%;
   }
 
   .prose dl {
