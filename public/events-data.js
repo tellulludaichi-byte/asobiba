@@ -66,7 +66,7 @@ const UPCOMING_EVENTS = [
 
 const PAST_ACTIVITIES = [
   { date: "11/29", title: "革命みそ汁を作る会", src: "images/event-1129-miso-soup.jpg", alt: "革命みそ汁を作る会の集合写真" },
-  { date: "11/14", title: "異種卓球会", src: "images/event-1114-ishu-takkyu.jpg", alt: "桶やタンバリンなどラケット代わりの道具を持って集まった異種卓球会の集合写真" },
+  { date: "11/14", title: "異種卓球会" },
   { date: "11/3", title: "1日アートバー #2", src: "images/event-1103-artbar-2.jpg", alt: "描いた絵を顔の前に掲げる1日アートバー #2 の参加者" },
   { date: "10/31", title: "ハロウィンパーティー", src: "images/event-1031-halloween.jpg", alt: "仮装して集まったハロウィンパーティーの集合写真" },
   { date: "10/4", title: "マダミス会", src: "images/event-1004-madamis.jpg", alt: "マダミス会に集まったメンバーの集合写真" },
