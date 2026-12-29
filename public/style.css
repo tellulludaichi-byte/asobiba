@@ -983,7 +983,7 @@ main {
     gap: 6px;
   }
 
-  /* 6項目が1行に収まらないので、2行に折り返して中央にそろえる */
+  /* 1行に収まらない幅では、2行に折り返して中央にそろえる */
   .site-nav {
     flex-wrap: wrap;
     justify-content: center;
