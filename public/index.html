@@ -7,7 +7,7 @@
   <meta name="description" content="東大生の遊び場+α(プラスアルファ)は、いろんなサークルのメンバーが集まるコミュニティ。交流会からサッカー観戦、AI実験イベントまで、面白そうなことをなんでもやっています。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Maru+Gothic:wght@700;900&display=swap">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="expect" href="#page-end" blocking="render">
@@ -35,18 +35,25 @@
       <div class="hero-text">
         <h1><span>サークルの</span><span>垣根を越えた、</span><span>東大生の</span><span>遊び場。</span></h1>
         <p>交流会からサッカー観戦、AI実験イベントまで、面白そうなことをなんでもやっています。</p>
-        <a class="button" href="contact/index.html">参加したい方へ</a>
+        <a class="button is-main" href="contact/index.html">参加したい方へ</a>
       </div>
-      <div class="hero-photos">
-        <img class="hero-main" src="images/event-0607-second.jpg" alt="交流会に集まったメンバーの集合写真">
-        <img class="hero-sub hero-sub-a" src="images/event-1103-artbar-2.jpg" alt="描いた絵を顔の前に掲げる1日アートバー #2 の参加者">
-        <img class="hero-sub hero-sub-b" src="images/event-1031-halloween.jpg" alt="仮装して集まったハロウィンパーティーの集合写真">
+      <div class="wall">
+        <span class="wall-item" style="--x:3;--y:3;--w:19;--r:-5deg"><img src="images/wall/flyer-1114-ishu-takkyu.jpg" width="620" height="827" alt=""></span>
+        <span class="wall-item is-photo" style="--x:20;--y:0;--w:31;--r:2deg"><img src="images/wall/event-0901-lt.jpg" width="620" height="465" alt=""></span>
+        <span class="wall-item" style="--x:78;--y:-1;--w:20;--r:4deg"><img src="images/wall/flyer-0709-gyaru-ai-1.jpg" width="620" height="818" alt=""></span>
+        <span class="wall-item is-photo" style="--x:49;--y:3;--w:31;--r:-3deg"><img src="images/wall/event-1031-halloween.jpg" width="620" height="465" alt="仮装して集まったハロウィンパーティーの集合写真"></span>
+        <span class="wall-item is-photo" style="--x:71;--y:25;--w:25;--r:3deg"><img src="images/wall/event-0819-pokemon-1.jpg" width="620" height="826" alt="ポケモンのぬいぐるみを持って集まったポケモン会の集合写真"></span>
+        <span class="wall-item" style="--x:37;--y:56;--w:17;--r:4deg"><img src="images/wall/flyer-1129-miso-soup.jpg" width="620" height="930" alt=""></span>
+        <span class="wall-item is-photo" style="--x:54;--y:57;--w:32;--r:-2deg"><img src="images/wall/event-0910-art-bar-2.jpg" width="620" height="465" alt=""></span>
+        <span class="wall-item" style="--x:84;--y:55;--w:17;--r:5deg"><img src="images/wall/flyer-1220-asobijikon.jpg" width="620" height="876" alt=""></span>
+        <span class="wall-item is-photo" style="--x:3;--y:44;--w:35;--r:-4deg"><img src="images/wall/event-1103-artbar-2.jpg" width="620" height="465" alt="描いた絵を顔の前に掲げる1日アートバー #2 の参加者"></span>
+        <span class="wall-item is-photo" style="--x:21;--y:21;--w:52;--r:-1.5deg"><img src="images/wall/event-0607-second.jpg" width="1200" height="900" alt="交流会に集まったメンバーの集合写真"></span>
       </div>
+      <img class="hero-alp" src="images/alp.webp" width="640" height="643" alt="公式キャラクターのアルプ">
     </section>
 
     <section class="section" id="news">
       <div class="container">
-        <p class="kicker">NEWS</p>
         <h2>お知らせ</h2>
         <div id="event-list"></div>
         <ul class="news-list" id="news-list"></ul>
@@ -55,7 +62,6 @@
 
     <section class="section" id="activities">
       <div class="container">
-        <p class="kicker">ACTIVITY</p>
         <div class="board-head">
           <h2>今までの活動</h2>
           <div class="board-buttons">
@@ -74,7 +80,6 @@
 
     <section class="section" id="about">
       <div class="container">
-        <p class="kicker">ABOUT</p>
         <h2>+α とは</h2>
         <div class="prose">
           <p>+α には、いろんなサークルのメンバーが集まっています。ひとつのサークルだけでは実現が難しい企画も、それぞれが自分のサークルを巻き込めば実現できる。そんな「横のつながり」から面白いことを生み出していくコミュニティです。</p>
@@ -84,19 +89,19 @@
     </section>
 
     <section class="section" id="join">
-      <div class="container">
-        <p class="kicker">JOIN</p>
+      <img class="join-photo" src="images/event-1103-artbar-2.jpg" alt="" loading="lazy">
+      <div class="container join-note">
+        <img class="join-alp" src="images/alp.webp" width="640" height="643" alt="" loading="lazy">
         <h2>参加したい方へ</h2>
         <div class="prose">
           <p>+α への参加に興味のあるサークル・個人の方は、お気軽にお問い合わせください。</p>
-          <p><a class="button" href="contact/index.html">お問い合わせはこちら</a></p>
+          <p><a class="button is-main" href="contact/index.html">お問い合わせはこちら</a></p>
         </div>
       </div>
     </section>
 
     <section class="section" id="sponsors" hidden>
       <div class="container">
-        <p class="kicker">SPONSOR</p>
         <h2>協賛</h2>
         <div class="sponsor-list" id="sponsor-list"></div>
       </div>
