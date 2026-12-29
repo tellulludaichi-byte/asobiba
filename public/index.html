@@ -189,6 +189,18 @@
     }
 
     // お知らせ欄の下段: メディア掲載・プレスリリースなど(NEWS)の描画。新しい順に最新5件だけ載せる
+    // url がなければリンクにせず、文字だけを載せる
+    function createNewsLink(text, url) {
+      const el = document.createElement(url ? "a" : "span");
+      el.textContent = text;
+      if (url) {
+        el.href = url;
+        el.target = "_blank";
+        el.rel = "noopener";
+      }
+      return el;
+    }
+
     const newsList = document.getElementById("news-list");
     const latestNews = [...NEWS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
     for (const news of latestNews) {
@@ -202,17 +214,23 @@
       label.className = "tag";
       label.textContent = news.label;
 
-      // url がなければリンクにせず、見出しだけを載せる
-      const title = document.createElement(news.url ? "a" : "span");
-      title.className = "news-title";
-      title.textContent = news.title;
-      if (news.url) {
-        title.href = news.url;
-        title.target = "_blank";
-        title.rel = "noopener";
+      const body = document.createElement("div");
+      body.className = "news-body";
+      body.appendChild(createNewsLink(news.title, news.url));
+
+      // 複数の媒体に載ったときは、分類ごとに媒体名を並べる
+      for (const [category, outlets] of news.media ?? []) {
+        const row = document.createElement("p");
+        row.className = "news-media";
+        const heading = document.createElement("span");
+        heading.className = "news-media-label";
+        heading.textContent = category;
+        row.appendChild(heading);
+        for (const [name, url] of outlets) row.appendChild(createNewsLink(name, url));
+        body.appendChild(row);
       }
 
-      item.append(date, label, title);
+      item.append(date, label, body);
       newsList.appendChild(item);
     }
 
