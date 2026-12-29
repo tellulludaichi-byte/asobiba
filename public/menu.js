@@ -17,6 +17,10 @@ document.addEventListener("DOMContentLoaded", () => {
   nav.addEventListener("click", (event) => {
     if (event.target.closest("a")) setMenu(false);
   });
+  // パネルの外の、透けている部分(ヘッダーの ::after)を押しても閉じる
+  document.querySelector(".site-header").addEventListener("click", (event) => {
+    if (event.target === event.currentTarget) setMenu(false);
+  });
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || !root.classList.contains("menu-open")) return;
     setMenu(false);

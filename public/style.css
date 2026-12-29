@@ -1075,33 +1075,52 @@ body:not(.pg-top) .section + .section {
   .menu-open .menu-button span:first-child { translate: 0; rotate: 45deg; }
   .menu-open .menu-button span:last-child { translate: 0; rotate: -45deg; }
 
+  /* 右側から出るパネル。後ろのページは、薄く暗くして透かす */
   .has-menu .site-nav {
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    right: 0;
+    width: min(280px, 74vw);
+    height: calc(100dvh - var(--header));
+    flex-flow: column;
+    gap: 4px;
+    padding: 28px 28px 72px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: url("images/dots-left.svg") 0 100% / 170px no-repeat, var(--bg);
+    visibility: hidden;
+    clip-path: inset(0 0 0 100%);
+    transition: clip-path 0.28s cubic-bezier(0.3, 0, 0.1, 1), visibility 0.28s;
+  }
+
+  .has-menu .site-header::after {
+    content: "";
     position: absolute;
     top: 100%;
     left: 0;
-    right: 0;
+    width: 100%;
     height: calc(100dvh - var(--header));
-    flex-flow: column;
-    justify-content: center;
-    gap: 6px;
-    padding: 24px var(--gutter) 72px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    background: url("images/dots-right.svg") 100% 0 / 62vw no-repeat, url("images/dots-left.svg") 0 100% / 56vw no-repeat, var(--bg);
+    background: rgba(47, 47, 47, 0.45);
     visibility: hidden;
     opacity: 0;
-    transition: opacity 0.2s ease, visibility 0.2s;
+    transition: opacity 0.28s ease, visibility 0.28s;
   }
 
   .has-menu.menu-open .site-nav {
+    visibility: visible;
+    clip-path: inset(0);
+  }
+
+  .has-menu.menu-open .site-header::after {
     visibility: visible;
     opacity: 1;
   }
 
   .has-menu .site-nav a {
     align-self: flex-start;
-    padding: 6px 0;
-    font-size: 2rem;
+    padding: 8px 0;
+    font-size: 1.4rem;
     font-weight: 900;
     line-height: 1.5;
   }
