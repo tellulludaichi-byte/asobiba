@@ -10,6 +10,7 @@
 //   PAST_ACTIVITIES の先頭に1行追加すれば載ります(新しい順)。
 //   トップページには先頭から最新6件だけが表示され、全件は /events(過去のイベント一覧ページ)で見られます。
 //   写真は public/images/ に入れて、ファイル名は半角英数字にすること。
+//   縦長の画像で見せたい部分が切れるときは、position: "top" などで見せる位置を変えられます(任意)。
 //   src(写真)は任意。まだ写真がないときは date と title だけの行にしておけば、
 //   写真待ちの空き箱として表示されます。写真が届いたら src / alt を追記してください。
 
@@ -65,6 +66,7 @@ const UPCOMING_EVENTS = [
 ];
 
 const PAST_ACTIVITIES = [
+  { date: "12/12–14", title: "AI ART FES 2026", src: "images/flyer-1212-ai-art-fes.jpg", alt: "AI ART FES 2026 のフライヤー", position: "top" },
   { date: "11/29", title: "革命みそ汁を作る会", src: "images/event-1129-miso-soup.jpg", alt: "革命みそ汁を作る会の集合写真" },
   { date: "11/14", title: "異種卓球会" },
   { date: "11/3", title: "1日アートバー #2", src: "images/event-1103-artbar-2.jpg", alt: "描いた絵を顔の前に掲げる1日アートバー #2 の参加者" },

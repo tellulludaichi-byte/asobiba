@@ -217,6 +217,21 @@
         body.appendChild(row);
       }
 
+      if (news.image) {
+        const link = document.createElement("a");
+        link.className = "news-image";
+        link.href = news.image.src;
+        link.target = "_blank";
+        link.rel = "noopener";
+        const img = document.createElement("img");
+        img.src = news.image.src;
+        img.alt = news.image.alt;
+        img.loading = "lazy";
+        link.appendChild(img);
+        body.classList.add("has-image");
+        body.appendChild(link);
+      }
+
       item.append(date, label, body);
       newsList.appendChild(item);
     }
@@ -231,6 +246,7 @@
         const img = document.createElement("img");
         img.src = activity.src;
         img.alt = activity.alt;
+        if (activity.position) img.style.objectPosition = activity.position;
         img.loading = "lazy";
         figure.appendChild(img);
       } else {

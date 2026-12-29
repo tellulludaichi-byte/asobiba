@@ -68,6 +68,7 @@
         const img = document.createElement("img");
         img.src = "../" + activity.src;
         img.alt = activity.alt;
+        if (activity.position) img.style.objectPosition = activity.position;
         img.loading = "lazy";
         figure.appendChild(img);
       } else {
