@@ -15,8 +15,8 @@
   --yellow: #e0b81f;
   --header: 72px;
   --gutter: max(24px, calc((100vw - 1120px) / 2));
-  --heading: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
-  --pen: "Yusei Magic", "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+  --heading: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --pen: "Yusei Magic", "Hiragino Maru Gothic ProN", sans-serif;
 }
 
 * {
@@ -154,12 +154,9 @@ a {
   display: none;
 }
 
-/* 水玉。文字の後ろには敷かず、画面の端に置く */
+/* 水玉。トップと各ページの先頭にだけ、文字の後ろに敷かず画面の端に置く */
 .hero::before,
-.page-title::before,
-#news::before,
-#about::before,
-.site-footer::before {
+.page-title::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -172,22 +169,9 @@ a {
 }
 
 .hero,
-.page-title,
-#news,
-#about,
-.site-footer {
+.page-title {
   position: relative;
   isolation: isolate;
-}
-
-/* 紹介文は右側にあるので、水玉は左下に置く */
-#about::before {
-  top: auto;
-  right: auto;
-  bottom: 0;
-  left: 0;
-  width: clamp(120px, 16vw, 230px);
-  background: url("images/dots-left.svg") 0 100% / contain no-repeat;
 }
 
 /* ヒーロー(トップページ): 見出しと、写真やフライヤーをびっしり貼った壁 */
@@ -303,6 +287,22 @@ a {
   margin-bottom: 0;
 }
 
+/* イベントの題字。フライヤーの題字と同じく、黄色い影をずらして付ける */
+.pg-top .section .title-pop,
+.page-title .title-pop {
+  font-size: clamp(4rem, 10vw, 8rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0.05em 0.05em 0 #ffd84a;
+}
+
+.title-sub {
+  margin-top: 14px;
+  font-family: var(--heading);
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  font-weight: 900;
+}
+
 /* 大きな見出しを1文字ずつ跳ね上げる動き(titles.js がクラスを付ける) */
 .visually-hidden {
   position: absolute;
@@ -322,7 +322,7 @@ a {
 .title-letters {
   display: inline-block;
   white-space: nowrap;
-  clip-path: inset(-0.4em -0.3em 0);
+  clip-path: inset(-0.4em -0.3em -0.06em);
 }
 
 .title-letters span {
@@ -614,7 +614,7 @@ a {
 /* トップの横スクロールのボード。画面の端から端まで写真を貼る */
 .board-head {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
 }
@@ -758,14 +758,6 @@ a {
   height: 28px;
   rotate: 2deg;
   background: rgba(217, 213, 127, 0.9);
-}
-
-.join-alp {
-  position: absolute;
-  right: 12px;
-  bottom: calc(100% - 26px);
-  width: 150px;
-  height: auto;
 }
 
 #join h2 {
@@ -949,14 +941,9 @@ body:not(.pg-top) .section + .section {
 
 /* フッター */
 .site-footer {
-  overflow: hidden;
-  padding: 88px 0 40px;
+  border-top: 1px solid var(--border);
+  padding: 64px 0 40px;
   font-size: 0.88rem;
-}
-
-.site-footer::before {
-  top: auto;
-  bottom: 0;
 }
 
 .site-footer .footer-logo {
@@ -1206,18 +1193,6 @@ body:not(.pg-top) .section + .section {
   /* 指で送れるので、前後のボタンは出さない */
   .board-buttons {
     display: none;
-  }
-
-  #news::before {
-    width: 130px;
-  }
-
-  #about::before {
-    display: none;
-  }
-
-  .site-footer::before {
-    width: 104px;
   }
 
   .join-photo {
