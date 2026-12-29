@@ -14,6 +14,7 @@ function createPolaroid(activity, base, eager) {
     img.loading = eager ? "eager" : "lazy";
     img.src = base + activity.src;
     img.alt = activity.alt;
+    if (activity.position) img.style.objectPosition = activity.position;
     figure.appendChild(img);
   } else {
     const placeholder = document.createElement("div");
