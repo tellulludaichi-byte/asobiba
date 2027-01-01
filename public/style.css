@@ -255,16 +255,6 @@ a {
 .wall-item:nth-child(3n + 2)::before { background: rgba(217, 213, 127, 0.85); rotate: 2deg; }
 .wall-item:nth-child(3n)::before { background: rgba(192, 143, 198, 0.75); }
 
-/* 公式キャラのアルプ。壁の写真を指さす位置に立たせる */
-.hero-alp {
-  position: absolute;
-  z-index: 3;
-  left: 31vw;
-  bottom: 20px;
-  width: clamp(130px, 14vw, 210px);
-  height: auto;
-}
-
 /* セクション共通 */
 .section {
   position: relative;
@@ -592,11 +582,9 @@ a {
 .polaroid-placeholder {
   display: grid;
   place-items: center;
-  background: url("images/alp.webp") 50% 38% / auto 52% no-repeat, var(--bg-alt);
+  background: var(--bg-alt);
   color: var(--text-muted);
   font-family: var(--pen);
-  align-items: end;
-  padding-bottom: 7%;
 }
 
 .polaroid figcaption {
@@ -1150,15 +1138,6 @@ body:not(.pg-top) .section + .section {
 
   .hero p {
     margin: 12px 0 20px;
-  }
-
-  /* 見出しの3・4行目の右の空きに立たせる */
-  .hero-alp {
-    top: 35.5vw;
-    right: 16px;
-    bottom: auto;
-    left: auto;
-    width: 30vw;
   }
 
   /* 壁は画面より広くして、左右の端からはみ出させる */
